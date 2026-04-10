@@ -1,8 +1,116 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0d1110;
+  --foreground: #f4efe6;
+  --background-page: linear-gradient(180deg, #0d1110 0%, #151917 100%);
+  --background-elevated: #060809;
+  --background-panel: rgba(255, 255, 255, 0.03);
+  --background-panel-hover: rgba(255, 255, 255, 0.06);
+  --background-button: rgba(255, 255, 255, 0.05);
+  --background-button-hover: rgba(255, 255, 255, 0.08);
+  --accent-teal: #5ed8ce;
+  --accent-teal-surface: #0f1e1c;
+  --accent-gold: #f0b35b;
+  --accent-orange: #ff8f5a;
+  --text-primary: #f4efe6;
+  --text-strong: #f8f4ea;
+  --text-secondary: #d2cfc5;
+  --text-tertiary: #c8c2b6;
+  --text-muted: #a8a196;
+  --text-subtle: #9f998d;
+  --text-timeline: #989285;
+  --border-faint: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-interactive: rgba(255, 255, 255, 0.15);
+  --border-hover: rgba(255, 255, 255, 0.3);
+  --border-chip: rgba(255, 255, 255, 0.12);
+  --border-chip-hover: rgba(255, 255, 255, 0.28);
+  --reference-overlay:
+    linear-gradient(180deg, rgba(4, 8, 8, 0.06) 0%, rgba(4, 8, 8, 0.34) 100%);
+  --reference-frame-bg: #0a1110;
+  --reference-caption-bg: rgba(8, 15, 14, 0.8);
+  --reference-caption-border: rgba(255, 255, 255, 0.12);
+  --elevated-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  --selection-bg: rgba(75, 212, 176, 0.4);
+  --selection-color: #f8f4ea;
+  --range-thumb-bg: #f8f4ea;
+  --range-thumb-border: #08110d;
+  --range-thumb-ring: rgba(248, 244, 234, 0.12);
+}
+
+:root[data-resolved-theme="light"] {
+  --background: #edf3f6;
+  --foreground: #132022;
+  --background-page: linear-gradient(180deg, #edf3f6 0%, #f8fbfc 100%);
+  --background-elevated: #ffffff;
+  --background-panel: rgba(255, 255, 255, 0.82);
+  --background-panel-hover: rgba(255, 255, 255, 0.96);
+  --background-button: rgba(255, 255, 255, 0.74);
+  --background-button-hover: rgba(255, 255, 255, 0.96);
+  --accent-teal-surface: #d7f1ee;
+  --text-primary: #132022;
+  --text-strong: #0d1819;
+  --text-secondary: #425558;
+  --text-tertiary: #576b6d;
+  --text-muted: #617779;
+  --text-subtle: #708082;
+  --text-timeline: #77888a;
+  --border-faint: rgba(19, 32, 34, 0.09);
+  --border-subtle: rgba(19, 32, 34, 0.12);
+  --border-interactive: rgba(19, 32, 34, 0.16);
+  --border-hover: rgba(19, 32, 34, 0.32);
+  --border-chip: rgba(19, 32, 34, 0.14);
+  --border-chip-hover: rgba(19, 32, 34, 0.28);
+  --reference-overlay:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.14) 100%);
+  --reference-frame-bg: #eff5f7;
+  --reference-caption-bg: rgba(255, 255, 255, 0.88);
+  --reference-caption-border: rgba(19, 32, 34, 0.12);
+  --elevated-shadow: 0 20px 60px rgba(37, 53, 56, 0.14);
+  --selection-bg: rgba(75, 212, 176, 0.28);
+  --selection-color: #10211d;
+  --range-thumb-bg: #ffffff;
+  --range-thumb-border: #10211d;
+  --range-thumb-ring: rgba(16, 33, 29, 0.1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --background: #edf3f6;
+    --foreground: #132022;
+    --background-page: linear-gradient(180deg, #edf3f6 0%, #f8fbfc 100%);
+    --background-elevated: #ffffff;
+    --background-panel: rgba(255, 255, 255, 0.82);
+    --background-panel-hover: rgba(255, 255, 255, 0.96);
+    --background-button: rgba(255, 255, 255, 0.74);
+    --background-button-hover: rgba(255, 255, 255, 0.96);
+    --accent-teal-surface: #d7f1ee;
+    --text-primary: #132022;
+    --text-strong: #0d1819;
+    --text-secondary: #425558;
+    --text-tertiary: #576b6d;
+    --text-muted: #617779;
+    --text-subtle: #708082;
+    --text-timeline: #77888a;
+    --border-faint: rgba(19, 32, 34, 0.09);
+    --border-subtle: rgba(19, 32, 34, 0.12);
+    --border-interactive: rgba(19, 32, 34, 0.16);
+    --border-hover: rgba(19, 32, 34, 0.32);
+    --border-chip: rgba(19, 32, 34, 0.14);
+    --border-chip-hover: rgba(19, 32, 34, 0.28);
+    --reference-overlay:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.14) 100%);
+    --reference-frame-bg: #eff5f7;
+    --reference-caption-bg: rgba(255, 255, 255, 0.88);
+    --reference-caption-border: rgba(19, 32, 34, 0.12);
+    --elevated-shadow: 0 20px 60px rgba(37, 53, 56, 0.14);
+    --selection-bg: rgba(75, 212, 176, 0.28);
+    --selection-color: #10211d;
+    --range-thumb-bg: #ffffff;
+    --range-thumb-border: #10211d;
+    --range-thumb-ring: rgba(16, 33, 29, 0.1);
+  }
 }
 
 @theme inline {
@@ -12,15 +120,82 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
+}
+
+html[data-resolved-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-resolved-theme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] {
+    color-scheme: light;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: var(--background-page);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-color);
+}
+
+.flight-range {
+  appearance: none;
+  width: 100%;
+  height: 1.125rem;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.flight-range::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4bd4b0 0%, #f0b35b 48%, #ff8f5a 100%);
+}
+
+.flight-range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -0.375rem;
+  height: 1.125rem;
+  width: 1.125rem;
+  border: 2px solid var(--range-thumb-border);
+  border-radius: 999px;
+  background: var(--range-thumb-bg);
+  box-shadow: 0 0 0 4px var(--range-thumb-ring);
+}
+
+.flight-range::-moz-range-track {
+  height: 0.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4bd4b0 0%, #f0b35b 48%, #ff8f5a 100%);
+}
+
+.flight-range::-moz-range-thumb {
+  height: 1.125rem;
+  width: 1.125rem;
+  border: 2px solid var(--range-thumb-border);
+  border-radius: 999px;
+  background: var(--range-thumb-bg);
+  box-shadow: 0 0 0 4px var(--range-thumb-ring);
 }
