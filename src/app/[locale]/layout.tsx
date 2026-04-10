@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import Script from "next/script";
@@ -40,6 +41,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body className="min-h-full flex flex-col">
         <Script src="/theme-preference-init.js" strategy="beforeInteractive" />
         {children}
+        <Analytics />
       </body>
     </html>
   );
